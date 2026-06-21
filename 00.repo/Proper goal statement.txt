@@ -1,0 +1,151 @@
+KNOWLEDGEFORGE — PROPER GOAL STATEMENT
+Updated: 2026-06-21
+================================================================================
+
+THE GOAL
+--------
+Build KnowledgeForge as a standalone, domain-agnostic, production-deployable
+knowledge graph engine — by extracting and unifying existing fragments into a
+clean, publishable repository that any engineer can clone, configure, and run.
+
+ONE LINE
+--------
+Any structured dataset becomes a validated, queryable, provenance-backed,
+LLM-assisted knowledge graph by swapping only the domain Adapter.
+
+
+WHAT ALREADY EXISTS (do not rebuild — extract and unify)
+---------------------------------------------------------
+These fragments are live and working. KnowledgeForge is built from them:
+
+  redact-au/services/redact-au-workspace/src/redact_au_workspace/knowledgegraph.py
+    - VaultCandidate, VaultScan, VaultIngestResult data models
+    - scan_knowledgegraph_vault() — profile-filtered vault scanner
+    - extract_vault_facts() — triple extractor:
+        source → HAS_FILE_TYPE → file_type
+        source → CONTAINS_HEADING → heading text
+        source → LINKS_TO → wiki link target
+        source → REFERENCES_URL_HOST → external domain
+        source → HAS_TAG → tag value
+      Each fact carries: source, relation, target, source_kind, target_kind,
+      evidence (string), confidence (float 0–1)
+    - render_vault_document() — provenance-stamped document wrapper
+    - ingest_knowledgegraph_vault() — full ingestion pipeline:
+        scan → select by profile → read → extract facts → ingest to store →
+        import facts to graph → audit log
+
+  redact-au/services/redact-au-workspace/scripts/ingest_knowledgegraph_vault.py
+    - CLI entry point: dry-run or live ingest, configurable profile + limit
+
+  ~/.mempalace/palace/chroma.sqlite3
+    - 37,837 vector embeddings (ChromaDB, live)
+    - 9 domain wings with keyword routing
+    - AAAK entity registry
+
+  ~/.mempalace/knowledge_graph.sqlite3
+    - 20 entities, 10 triples — working triple store
+
+  KnowledgeGraph/ vault — 447 notes
+    - algorithms/, concepts/, paper-notes/, papers/, people/, knowledgeforge/
+    - Full KnowledgeForge architecture spec (8 markdown files)
+    - Research foundation: Battaglia, Hamilton, Kipf, Bordes, Microsoft GraphRAG
+
+
+WHAT KNOWLEDGEFORGE IS (the standalone repo to build)
+------------------------------------------------------
+KnowledgeForge is the extraction and productisation of the above fragments
+into a clean, domain-agnostic, deployable repository.
+
+  Core layers (from KnowledgeForge spec, now with real implementation context):
+
+  1. ADAPTER LAYER
+     Maps domain-specific source schemas into the canonical triple contract.
+     Swapping the Adapter is the ONLY change needed to onboard a new domain.
+     Current: redact-au's CURATED_INCLUDE_DIRS is a hardcoded Adapter.
+     Goal: a configurable, pluggable Adapter with a defined schema contract.
+
+  2. TRIPLE PRIMITIVE  (already implemented in knowledgegraph.py)
+     subject → predicate → object
+     + source_kind, target_kind, evidence, confidence, provenance metadata
+     Aligned with RDF's graph model (W3C RDF 1.1 Concepts).
+
+  3. ENTITY RESOLUTION  (extraction target from redact-au's resolver)
+     Blocking → candidate generation → deterministic rules →
+     embedding similarity → confidence scoring → merge policy
+     Aligns with: Entity Resolution concept notes in KG vault.
+
+  4. EMBEDDING PIPELINE  (fragment: ChromaDB in mempalace)
+     Node embeddings for entities and relations.
+     Structural (GraphSAGE-style) + semantic (sentence-transformer).
+     Aligns with: GraphSAGE, Node2Vec, GAT algorithm notes in KG vault.
+
+  5. GRAPH STORE
+     Triple store with SPARQL-style querying, SHACL validation, PROV-O
+     provenance. SQLite (dev) → pluggable backend (prod).
+
+  6. INFERENCE ENGINE — GraphRAG
+     Graph-aware retrieval: entities, relations, neighbourhoods, paths,
+     communities. LLM generates answers grounded in graph evidence.
+     Aligns with: GraphRAG concept notes + Microsoft GraphRAG paper (2404.16130)
+
+  7. QUERY API
+     REST API exposing: ingest, query, graph traversal, provenance lookup.
+     Configuration-driven. Containerised. No vendor lock-in.
+
+
+WHAT "BEST IN CLASS" MEANS
+---------------------------
+Not: the most stars on GitHub, or the most libraries used.
+
+Yes:
+  - Implements what the research actually says (RDF triples, SHACL validation,
+    PROV-O provenance, GraphRAG over graph structure — not just vector search)
+  - Every layer is testable and replaceable
+  - Domain swap = Adapter swap only. Core is unchanged.
+  - Provenance on every fact: source, method, confidence, timestamp, version
+  - Facts and inferences are kept separate (source facts vs LLM hypotheses)
+  - Deployable by another engineer who has never seen the codebase
+  - Built FROM the primary literature that lives in the KG vault
+
+
+SUCCESS DEFINITION
+------------------
+KnowledgeForge is complete when:
+
+  1. A new domain is onboarded by writing ONE new Adapter + schema mapping.
+  2. The system ingests the domain data, builds a validated graph, resolves
+     entities, generates embeddings, and answers graph-aware questions.
+  3. Every answer carries provenance: source record, extraction method,
+     confidence score, timestamp.
+  4. The repo clones, configures, and deploys without asking its author.
+  5. The architecture can be explained by pointing at the KG vault notes.
+
+
+DELIVERABLES
+------------
+  - Deployable repository (clone → configure → run)
+  - Domain Adapter examples (real estate, compliance, at minimum)
+  - Technical architecture report (design choices, data contracts, tradeoffs)
+  - Research alignment section (maps each layer to the literature)
+  - Evaluation results (entity resolution F1, retrieval quality, latency)
+  - Production checklist (observability, secrets, CI, data governance)
+
+
+WHAT THIS IS NOT
+----------------
+  - A wrapper around LangChain, LlamaIndex, or a single vendor graph DB
+  - A notebook demo
+  - A new library to maintain forever
+  - A research paper (it ships and runs)
+
+
+RESEARCH FOUNDATION (already in KG vault — do not recreate)
+------------------------------------------------------------
+  Battaglia et al. (2018)    — Relational Inductive Biases, GNNs
+  Hamilton et al. (2017)     — GraphSAGE, inductive representation learning
+  Kipf & Welling (2016)      — GCN, spectral graph convolutions
+  Bordes et al. (2013)       — TransE, knowledge graph embeddings
+  Edge et al. (2024)         — Microsoft GraphRAG (arXiv:2404.16130)
+  W3C RDF 1.1                — Triple data model
+  W3C SHACL                  — Graph shape validation
+  W3C PROV-O                 — Provenance ontology
