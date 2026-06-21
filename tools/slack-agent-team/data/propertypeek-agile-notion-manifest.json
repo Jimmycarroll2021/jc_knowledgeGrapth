@@ -1,0 +1,363 @@
+{
+  "items": {
+    "00 Change Log/CHANGELOG.md": {
+      "file_sha256": "ecee1d033ab73b827f897627322bfdc4b61e1d6e969a31f6fda16054075d53f8",
+      "notion_sha256": "ecee1d033ab73b827f897627322bfdc4b61e1d6e969a31f6fda16054075d53f8",
+      "page_id": "34e7cb44-0176-81ab-bedf-cb64d4bf8282",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-00-Change-Log-CHANGELOG-md-34e7cb44017681abbedfcb64d4bf8282"
+    },
+    "01 Vision/00-MILESTONES.md": {
+      "file_sha256": "515c31f51d16f141a46a9af991795e6f1c8fd28b867face96aaa41c24be66f37",
+      "notion_sha256": "515c31f51d16f141a46a9af991795e6f1c8fd28b867face96aaa41c24be66f37",
+      "page_id": "34e7cb44-0176-81df-81f9-d1e14e0113fe",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-00-MILESTONES-md-34e7cb44017681df81f9d1e14e0113fe"
+    },
+    "01 Vision/01-BASELINE-LOCKDOWN.md": {
+      "file_sha256": "2b4b07bc7e8b6ec69c9fde4b26d3e23b4ae2f583f6e75b517e0a3a1bc2bad977",
+      "notion_sha256": "2b4b07bc7e8b6ec69c9fde4b26d3e23b4ae2f583f6e75b517e0a3a1bc2bad977",
+      "page_id": "34e7cb44-0176-8172-ae69-fef318fd0c4d",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-01-BASELINE-LOCKDOWN-md-34e7cb4401768172ae69fef318fd0c4d"
+    },
+    "01 Vision/02-CURRENT-STATE-EVIDENCE.md": {
+      "file_sha256": "3bbc59017622ed5616bb8643c0ef80c3eaace1481801bc14a4b7015dab809aaa",
+      "notion_sha256": "3bbc59017622ed5616bb8643c0ef80c3eaace1481801bc14a4b7015dab809aaa",
+      "page_id": "34e7cb44-0176-81ba-aa9a-f79759f8c6a3",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-02-CURRENT-STATE-EVIDENCE-md-34e7cb44017681baaa9af79759f8c6a3"
+    },
+    "01 Vision/03-ACCEPTANCE-CRITERIA.md": {
+      "file_sha256": "c4066a885a917b6f009e4210a3db29bb69f341a2ff6bc3ac8c3303983761abde",
+      "notion_sha256": "c4066a885a917b6f009e4210a3db29bb69f341a2ff6bc3ac8c3303983761abde",
+      "page_id": "34e7cb44-0176-8176-b192-c1f9a2f4ad4d",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-03-ACCEPTANCE-CRITERIA-md-34e7cb4401768176b192c1f9a2f4ad4d"
+    },
+    "01 Vision/04-DEFERRED-WORK.md": {
+      "file_sha256": "50013a23f3b106ff045def4b789ece5ebb280e568bd228365dfcf3965cc48e96",
+      "notion_sha256": "50013a23f3b106ff045def4b789ece5ebb280e568bd228365dfcf3965cc48e96",
+      "page_id": "34e7cb44-0176-81aa-9e49-f2959810c913",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-04-DEFERRED-WORK-md-34e7cb44017681aa9e49f2959810c913"
+    },
+    "01 Vision/05-PREPLAN-RECONCILIATION.md": {
+      "file_sha256": "3d2b5f9b44d5e590afcce89226e3b840f742170da3e62dd4e4be363d9171be16",
+      "notion_sha256": "3d2b5f9b44d5e590afcce89226e3b840f742170da3e62dd4e4be363d9171be16",
+      "page_id": "34e7cb44-0176-8198-818d-e40231ea60a8",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-05-PREPLAN-RECONCILIATION-md-34e7cb4401768198818de40231ea60a8"
+    },
+    "01 Vision/Vision.md": {
+      "file_sha256": "ae00a578d5909af6e7f1107f9726adc2a74b0725dfa6ca7994e90631bf8ba04e",
+      "notion_sha256": "ae00a578d5909af6e7f1107f9726adc2a74b0725dfa6ca7994e90631bf8ba04e",
+      "page_id": "34e7cb44-0176-8181-add0-cc7fbc26a1c9",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-01-Vision-Vision-md-34e7cb4401768181add0cc7fbc26a1c9"
+    },
+    "02 Backlog/BACKLOG.md": {
+      "file_sha256": "cdf5295d28531d8a1329aa53939b6d86fdbceb22b39008b318bef15dcb8b8c74",
+      "notion_sha256": "cdf5295d28531d8a1329aa53939b6d86fdbceb22b39008b318bef15dcb8b8c74",
+      "page_id": "34e7cb44-0176-81e3-ba9c-f084f27601f6",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-02-Backlog-BACKLOG-md-34e7cb44017681e3ba9cf084f27601f6"
+    },
+    "02 Backlog/backlog.yaml": {
+      "file_sha256": "4f261b4167b18b1a067a1c1e3255d5918cb9a7e3ba3653028854396d8b4d32e6",
+      "notion_sha256": "4f261b4167b18b1a067a1c1e3255d5918cb9a7e3ba3653028854396d8b4d32e6",
+      "page_id": "34e7cb44-0176-8155-a0b8-f3848f008bf4",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-02-Backlog-backlog-yaml-34e7cb4401768155a0b8f3848f008bf4"
+    },
+    "03 Board/Board.md": {
+      "file_sha256": "b4861600dee7f617ffaa58b928976732a7ac7e5063322834734a9482256bb9db",
+      "notion_sha256": "b4861600dee7f617ffaa58b928976732a7ac7e5063322834734a9482256bb9db",
+      "page_id": "34e7cb44-0176-8137-b6dc-f3082fdb3448",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-03-Board-Board-md-34e7cb4401768137b6dcf3082fdb3448"
+    },
+    "04 Impediments/Impediments.md": {
+      "file_sha256": "fd034a2159eb4271883afcbb785c572794893e62e866fd592bbdd77a6af555d2",
+      "notion_sha256": "fd034a2159eb4271883afcbb785c572794893e62e866fd592bbdd77a6af555d2",
+      "page_id": "34e7cb44-0176-8167-95dd-de084c002960",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-04-Impediments-Impediments-md-34e7cb440176816795ddde084c002960"
+    },
+    "05 ADRs/ADR-001-to-014.md": {
+      "file_sha256": "4bd1c80ce614734b5612eaa6f0fc3e109a99a12b49bde29907008ff0ec784166",
+      "notion_sha256": "4bd1c80ce614734b5612eaa6f0fc3e109a99a12b49bde29907008ff0ec784166",
+      "page_id": "34e7cb44-0176-8168-8642-e014eee8ac85",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-001-to-014-md-34e7cb44017681688642e014eee8ac85"
+    },
+    "05 ADRs/ADR-015-provisional-phase-0-exit.md": {
+      "file_sha256": "06219d70a9f70fc79bdc1177c8f21350d65129258427d4f5180dfdff84e7169c",
+      "notion_sha256": "06219d70a9f70fc79bdc1177c8f21350d65129258427d4f5180dfdff84e7169c",
+      "page_id": "34e7cb44-0176-8158-a5b5-e85788f8cd27",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-015-provisional-phase-0-exit-md-34e7cb4401768158a5b5e85788f8cd27"
+    },
+    "05 ADRs/ADR-016-same-day-m0-exit.md": {
+      "file_sha256": "652b8f4a50264da9a06e86db13abe3fa13c3bbb49a9add44f195901818b6313f",
+      "notion_sha256": "652b8f4a50264da9a06e86db13abe3fa13c3bbb49a9add44f195901818b6313f",
+      "page_id": "34e7cb44-0176-8185-94ed-fb722e2b6182",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-016-same-day-m0-exit-md-34e7cb440176818594edfb722e2b6182"
+    },
+    "05 ADRs/ADR-017-CORRECTION-postcode-geography-error.md": {
+      "file_sha256": "1f7f1b76db9f0f64007d2dea06e249d8aaefe30f1e0999f64396506312727419",
+      "notion_sha256": "1f7f1b76db9f0f64007d2dea06e249d8aaefe30f1e0999f64396506312727419",
+      "page_id": "34e7cb44-0176-8176-838a-da9171ce32a9",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-017-CORRECTION-postcode-geography-error-md-34e7cb4401768176838ada9171ce32a9"
+    },
+    "05 ADRs/ADR-017-m0-ship-reversed-on-audit.md": {
+      "file_sha256": "c2732430afeb007720ba9bf67e3d23072e6735a87083fa6a399f320d879db640",
+      "notion_sha256": "c2732430afeb007720ba9bf67e3d23072e6735a87083fa6a399f320d879db640",
+      "page_id": "34e7cb44-0176-81b1-b743-f333810f8456",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-017-m0-ship-reversed-on-audit-md-34e7cb44017681b1b743f333810f8456"
+    },
+    "05 ADRs/ADR-018-vault-scope-decision.md": {
+      "file_sha256": "8d33d45a7c0db42c8e9bb862839fdced5b0054d9280205cacff5455474e17881",
+      "notion_sha256": "8d33d45a7c0db42c8e9bb862839fdced5b0054d9280205cacff5455474e17881",
+      "page_id": "34e7cb44-0176-8151-a5b5-cba2f1decaa5",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-018-vault-scope-decision-md-34e7cb4401768151a5b5cba2f1decaa5"
+    },
+    "05 ADRs/ADR-019-g16-threshold-amendment.md": {
+      "file_sha256": "ea59e45901b571492db83d6b597b534835bec34a10d353697965cfa97013139d",
+      "notion_sha256": "ea59e45901b571492db83d6b597b534835bec34a10d353697965cfa97013139d",
+      "page_id": "34e7cb44-0176-81c5-aa2e-f20edb381608",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-019-g16-threshold-amendment-md-34e7cb44017681c5aa2ef20edb381608"
+    },
+    "05 ADRs/ADR-020-local-4090-compute.md": {
+      "file_sha256": "8cb18ad964ee65e7adf0a4718bf3c7c1edb2e871e069db002240e5b42e8246dc",
+      "notion_sha256": "8cb18ad964ee65e7adf0a4718bf3c7c1edb2e871e069db002240e5b42e8246dc",
+      "page_id": "34e7cb44-0176-81f8-b684-c9ee4243bcf8",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-020-local-4090-compute-md-34e7cb44017681f8b684c9ee4243bcf8"
+    },
+    "05 ADRs/ADR-021-m0-ship-retraction-path-a.md": {
+      "file_sha256": "f93a8ee08bc38f89569288547db012820ad5c47a64f2df4c13a11adfd7f60a1d",
+      "notion_sha256": "f93a8ee08bc38f89569288547db012820ad5c47a64f2df4c13a11adfd7f60a1d",
+      "page_id": "34e7cb44-0176-81f9-abe9-e1af0ca51051",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-021-m0-ship-retraction-path-a-md-34e7cb44017681f9abe9e1af0ca51051"
+    },
+    "05 ADRs/ADR-022-m0-closing-sprint-amendments.md": {
+      "file_sha256": "16821a93c91b292be8714c7ac3f1af46f95f03bb145ab8f34df803730eefd279",
+      "notion_sha256": "16821a93c91b292be8714c7ac3f1af46f95f03bb145ab8f34df803730eefd279",
+      "page_id": "34e7cb44-0176-8105-b3cf-d0d17f52d3af",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-022-m0-closing-sprint-amendments-md-34e7cb4401768105b3cfd0d17f52d3af"
+    },
+    "05 ADRs/ADR-023-m0-streak-waiver-jimmy-authority.md": {
+      "file_sha256": "d440171e77b0c7587aab48283bfd56dca93b539468edbe0f6479857717812449",
+      "notion_sha256": "d440171e77b0c7587aab48283bfd56dca93b539468edbe0f6479857717812449",
+      "page_id": "34e7cb44-0176-812e-9b77-d0507a1c3984",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-023-m0-streak-waiver-jimmy-authority-md-34e7cb440176812e9b77d0507a1c3984"
+    },
+    "05 ADRs/ADR-024-c2-sla-amendment-year-built-amendment.md": {
+      "file_sha256": "8cde50a2c61d1b39db7f619b3ea4ab57f8b2a572dd34bc34051fbbb9e997b86d",
+      "notion_sha256": "8cde50a2c61d1b39db7f619b3ea4ab57f8b2a572dd34bc34051fbbb9e997b86d",
+      "page_id": "34e7cb44-0176-81d6-85d0-f6363cb01cc6",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-024-c2-sla-amendment-year-built-amendment-md-34e7cb44017681d685d0f6363cb01cc6"
+    },
+    "05 ADRs/ADR-025-year-built-m3-deferral.md": {
+      "file_sha256": "29b5b499bd9ee788da3ec28a87af19d5e42db1a00effc46873177a52da732b5b",
+      "notion_sha256": "29b5b499bd9ee788da3ec28a87af19d5e42db1a00effc46873177a52da732b5b",
+      "page_id": "34e7cb44-0176-81f6-9a95-dd5b64ccc7ae",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-025-year-built-m3-deferral-md-34e7cb44017681f69a95dd5b64ccc7ae"
+    },
+    "05 ADRs/ADR-026-parking-c1-threshold-amendment.md": {
+      "file_sha256": "dabcc36ca139d26a3140d7dd9e8d683c65946cd4e26e09b410a744c70b3bb92c",
+      "notion_sha256": "dabcc36ca139d26a3140d7dd9e8d683c65946cd4e26e09b410a744c70b3bb92c",
+      "page_id": "34e7cb44-0176-812f-b67e-c43b463b822b",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-026-parking-c1-threshold-amendment-md-34e7cb440176812fb67ec43b463b822b"
+    },
+    "05 ADRs/ADR-INDEX.md": {
+      "file_sha256": "c4873e5ded7343e63fa3c0d14d7b312ebf034058e409e000d0904baa1961e743",
+      "notion_sha256": "c4873e5ded7343e63fa3c0d14d7b312ebf034058e409e000d0904baa1961e743",
+      "page_id": "34e7cb44-0176-81bf-9569-db7231d4ceac",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-INDEX-md-34e7cb44017681bf9569db7231d4ceac"
+    },
+    "06 Reports/phase_0_v4_exit_audit_20260425.md": {
+      "file_sha256": "6a21d374f848d10ab0077f2805c0b0ad2d94d2caa5b5aefa5b64deba9014e21d",
+      "notion_sha256": "6a21d374f848d10ab0077f2805c0b0ad2d94d2caa5b5aefa5b64deba9014e21d",
+      "page_id": "34e7cb44-0176-815f-90c7-d9ea95543a82",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Reports-phase_0_v4_exit_audit_20260425-md-34e7cb440176815f90c7d9ea95543a82"
+    },
+    "06 Velocity/Changelog/Changelog.xlsx": {
+      "file_sha256": null,
+      "notion_sha256": null,
+      "page_id": "34e7cb44-0176-81f0-bfb6-e280dadcaaa0",
+      "text_sync": false,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-Changelog-xlsx-34e7cb44017681f0bfb6e280dadcaaa0"
+    },
+    "06 Velocity/Changelog/append_awp003.py": {
+      "file_sha256": "4876af847c01976fe3c388a10c540f7b3b019cad5cd787d3bf25c6e3f886d0da",
+      "notion_sha256": "4876af847c01976fe3c388a10c540f7b3b019cad5cd787d3bf25c6e3f886d0da",
+      "page_id": "34e7cb44-0176-81c4-a3be-d452a2ba4473",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_awp003-py-34e7cb44017681c4a3bed452a2ba4473"
+    },
+    "06 Velocity/Changelog/append_data_auditor_stream4_m0.py": {
+      "file_sha256": "93ce45a73a6af17d47ebe7a9da189a290efb2573a6041492ef23fc18741b1c5e",
+      "notion_sha256": "93ce45a73a6af17d47ebe7a9da189a290efb2573a6041492ef23fc18741b1c5e",
+      "page_id": "34e7cb44-0176-817c-98e4-d1b5e52e4a95",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_data_auditor_stream4_m0-py-34e7cb440176817c98e4d1b5e52e4a95"
+    },
+    "06 Velocity/Changelog/append_data_engineer_m0_stream1.py": {
+      "file_sha256": "e1ceaf6c025bf8cfb76e0ef55d9645047302db43492c6e206b2b2b474e101263",
+      "notion_sha256": "e1ceaf6c025bf8cfb76e0ef55d9645047302db43492c6e206b2b2b474e101263",
+      "page_id": "34e7cb44-0176-81c8-b35c-f26640d2d743",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_data_engineer_m0_stream1-py-34e7cb44017681c8b35cf26640d2d743"
+    },
+    "06 Velocity/Changelog/append_f23_signoff.py": {
+      "file_sha256": "a22ec3e9f4b9905d63ad6d8003b57726685cc307474dc9913fa68b4796638147",
+      "notion_sha256": "a22ec3e9f4b9905d63ad6d8003b57726685cc307474dc9913fa68b4796638147",
+      "page_id": "34e7cb44-0176-8179-9751-dc3b3dc1b307",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_f23_signoff-py-34e7cb44017681799751dc3b3dc1b307"
+    },
+    "06 Velocity/Changelog/append_w2_changelog.py": {
+      "file_sha256": "8b9344ef0ea724ebf3743d7e9576eab6ae79ca5f187a7ab7250c306993d8b59b",
+      "notion_sha256": "8b9344ef0ea724ebf3743d7e9576eab6ae79ca5f187a7ab7250c306993d8b59b",
+      "page_id": "34e7cb44-0176-81ee-9849-cb949deeae97",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_w2_changelog-py-34e7cb44017681ee9849cb949deeae97"
+    },
+    "06 Velocity/Changelog/output.txt": {
+      "file_sha256": "42d86445e02982c680762a1b6ffdb917dbd00d570a1c7256fa064041ae7a5a30",
+      "notion_sha256": "42d86445e02982c680762a1b6ffdb917dbd00d570a1c7256fa064041ae7a5a30",
+      "page_id": "34e7cb44-0176-81fa-8a5b-cf98f3cf30b0",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-output-txt-34e7cb44017681fa8a5bcf98f3cf30b0"
+    },
+    "06 Velocity/Changelog/write_changelog.py": {
+      "file_sha256": "dd8bc8d5e613493da91b0a21e76d1017b623fbd9827f4cb260d7083530237cfa",
+      "notion_sha256": "dd8bc8d5e613493da91b0a21e76d1017b623fbd9827f4cb260d7083530237cfa",
+      "page_id": "34e7cb44-0176-811c-94e6-ccbb955d8edb",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-write_changelog-py-34e7cb440176811c94e6ccbb955d8edb"
+    },
+    "06 Velocity/Velocity.md": {
+      "file_sha256": "1a016017da1585af227381f24b9b2ab11888382656c410ad7c479922210f261d",
+      "notion_sha256": "1a016017da1585af227381f24b9b2ab11888382656c410ad7c479922210f261d",
+      "page_id": "34e7cb44-0176-8127-9e42-ca966987f4ce",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-06-Velocity-Velocity-md-34e7cb44017681279e42ca966987f4ce"
+    },
+    "07 Reviews/Reviews.md": {
+      "file_sha256": "c3aec191aafa9187c8222a7b7b96baab85512416492ccf23ec3093eb6b36b33b",
+      "notion_sha256": "c3aec191aafa9187c8222a7b7b96baab85512416492ccf23ec3093eb6b36b33b",
+      "page_id": "34e7cb44-0176-81b6-8f7a-e57aac173871",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-07-Reviews-Reviews-md-34e7cb44017681b68f7ae57aac173871"
+    },
+    "08 AWPs/AWP-001/AWP-001-DONE.md": {
+      "file_sha256": "5a3343ec0759b562f25ce3bbcf380905989f26159e62306e17aa4c77567ddcfd",
+      "notion_sha256": "5a3343ec0759b562f25ce3bbcf380905989f26159e62306e17aa4c77567ddcfd",
+      "page_id": "34e7cb44-0176-81fb-99b3-d5a878e336d4",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-001-AWP-001-DONE-md-34e7cb44017681fb99b3d5a878e336d4"
+    },
+    "08 AWPs/AWP-001/AWP-001-phase-0-baseline-with-nsw-isolation.md": {
+      "file_sha256": "f7e75e40ec4decc8154111da6719b07cdc53992efef7497eff3ac390b7e4c9ad",
+      "notion_sha256": "f7e75e40ec4decc8154111da6719b07cdc53992efef7497eff3ac390b7e4c9ad",
+      "page_id": "34e7cb44-0176-8163-b431-f574245a421b",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-001-AWP-001-phase-0-baseline-with-nsw-isolation-md-34e7cb4401768163b431f574245a421b"
+    },
+    "08 AWPs/AWP-002/AWP-002-DONE.md": {
+      "file_sha256": "e32511e1694548220005637c11fce8c285100a14bfa9a7d0e525a69446e8c12d",
+      "notion_sha256": "e32511e1694548220005637c11fce8c285100a14bfa9a7d0e525a69446e8c12d",
+      "page_id": "34e7cb44-0176-81fb-b6ae-cc6a9befdd36",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-002-AWP-002-DONE-md-34e7cb44017681fbb6aecc6a9befdd36"
+    },
+    "08 AWPs/AWP-002/AWP-002-phase-0-completion-and-exit.md": {
+      "file_sha256": "e575cc0b5a1f86a3c59c6dc37f76cb138fe7a1a6150b89928a1bf4ee7135e1b9",
+      "notion_sha256": "e575cc0b5a1f86a3c59c6dc37f76cb138fe7a1a6150b89928a1bf4ee7135e1b9",
+      "page_id": "34e7cb44-0176-81d3-95e6-d8242edae5b4",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-002-AWP-002-phase-0-completion-and-exit-md-34e7cb44017681d395e6d8242edae5b4"
+    },
+    "08 AWPs/AWP-003/AWP-003-DONE.md": {
+      "file_sha256": "b77159b5dfa26e7c979222dc28686448955610796e3a957d5dd0f75d1a696dc3",
+      "notion_sha256": "b77159b5dfa26e7c979222dc28686448955610796e3a957d5dd0f75d1a696dc3",
+      "page_id": "34e7cb44-0176-81eb-9ea8-f1d213f8010d",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-DONE-md-34e7cb44017681eb9ea8f1d213f8010d"
+    },
+    "08 AWPs/AWP-003/AWP-003-SIGNOFF-AND-HANDOFF.md": {
+      "file_sha256": "6ae03b745aaaf904687ad6f460d89645b4cc772f6419d2f7347fb382f7aa052c",
+      "notion_sha256": "6ae03b745aaaf904687ad6f460d89645b4cc772f6419d2f7347fb382f7aa052c",
+      "page_id": "34e7cb44-0176-8123-bd5a-d8c18454a24c",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-SIGNOFF-AND-HANDOFF-md-34e7cb4401768123bd5ad8c18454a24c"
+    },
+    "08 AWPs/AWP-003/AWP-003-phase-1-ground-truth-and-baselines.md": {
+      "file_sha256": "90500b860ef5c1dbd0021d82ba225cba1d9a06fa8927bddede1358fa0e428119",
+      "notion_sha256": "90500b860ef5c1dbd0021d82ba225cba1d9a06fa8927bddede1358fa0e428119",
+      "page_id": "34e7cb44-0176-81db-bcf0-c51961c7d4b2",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-phase-1-ground-truth-and-baselines-md-34e7cb44017681dbbcf0c51961c7d4b2"
+    },
+    "08 AWPs/AWP-003/baseline_report_v1_TEMPLATE.md": {
+      "file_sha256": "7653290507bddc093a26414c5a8c3857c7c4659f836704054a7487c3cf7d13bd",
+      "notion_sha256": "7653290507bddc093a26414c5a8c3857c7c4659f836704054a7487c3cf7d13bd",
+      "page_id": "34e7cb44-0176-8173-85da-deac45adf8df",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-baseline_report_v1_TEMPLATE-md-34e7cb440176817385dadeac45adf8df"
+    },
+    "08 AWPs/AWP-004/AWP-004-phase-2-feature-engineering-and-single-model.md": {
+      "file_sha256": "dba3365b21d29608c4f04b4bcae636684ef206c8f2ee6fefe7e984f1f1d45adb",
+      "notion_sha256": "dba3365b21d29608c4f04b4bcae636684ef206c8f2ee6fefe7e984f1f1d45adb",
+      "page_id": "34e7cb44-0176-812b-b3b9-c5b3a0f5f906",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-004-AWP-004-phase-2-feature-engineering-and-single-model-md-34e7cb440176812bb3b9c5b3a0f5f906"
+    },
+    "08 AWPs/AWP-CONVENTIONS.md": {
+      "file_sha256": "a10a7b0e83bca8250604613124cd5a28b58b8aa2b3a38a619112b0c6e5cf65a7",
+      "notion_sha256": "a10a7b0e83bca8250604613124cd5a28b58b8aa2b3a38a619112b0c6e5cf65a7",
+      "page_id": "34e7cb44-0176-8199-b9b3-fbaaf267af81",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-CONVENTIONS-md-34e7cb4401768199b9b3fbaaf267af81"
+    },
+    "AGENT-ROSTER.md": {
+      "file_sha256": "4647caa2914a8cdb549a1451b78376066fe2a2640f6ce1e0d39e7f28be999730",
+      "notion_sha256": "4647caa2914a8cdb549a1451b78376066fe2a2640f6ce1e0d39e7f28be999730",
+      "page_id": "34e7cb44-0176-8101-bcd0-ee070df5a870",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-AGENT-ROSTER-md-34e7cb4401768101bcd0ee070df5a870"
+    },
+    "BOT-PICKUP.md": {
+      "file_sha256": "050ff7c501f3d85e23f712bfcef2dab5c42cc1f8cafdf344f206fff615ddb5a3",
+      "notion_sha256": "050ff7c501f3d85e23f712bfcef2dab5c42cc1f8cafdf344f206fff615ddb5a3",
+      "page_id": "34e7cb44-0176-8132-9153-ec662c9d3036",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-BOT-PICKUP-md-34e7cb44017681329153ec662c9d3036"
+    },
+    "README.md": {
+      "file_sha256": "8a32f936ec3405bed03f2570cd1c46ba066f416c5cc0b9dc21d16dfa265d303a",
+      "notion_sha256": "8a32f936ec3405bed03f2570cd1c46ba066f416c5cc0b9dc21d16dfa265d303a",
+      "page_id": "34e7cb44-0176-8115-b85a-d953a7d7863a",
+      "text_sync": true,
+      "url": "https://www.notion.so/PP-Agile-README-md-34e7cb4401768115b85ad953a7d7863a"
+    }
+  },
+  "updated_at": "2026-04-27T02:59:18.820771+00:00",
+  "version": 1
+}

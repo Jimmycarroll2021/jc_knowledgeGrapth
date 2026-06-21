@@ -1,0 +1,43 @@
+services:
+  guacd:
+    image: guacamole/guacd:1.6.0
+    container_name: kg-guacd
+    restart: always
+    networks:
+      - guacnet
+
+  guacamole:
+    image: guacamole/guacamole:1.6.0
+    container_name: kg-guacamole
+    restart: always
+    depends_on:
+      - guacd
+    environment:
+      GUACD_HOSTNAME: guacd
+      WEBAPP_CONTEXT: ROOT
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./guacamole/guacamole.properties:/etc/guacamole/guacamole.properties:ro
+      - ./secrets/user-mapping.xml:/etc/guacamole/user-mapping.xml:ro
+    networks:
+      - guacnet
+
+  caddy:
+    image: caddy:2.10.2
+    container_name: kg-caddy
+    restart: always
+    depends_on:
+      - guacamole
+    ports:
+      - "127.0.0.1:8080:443"
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    networks:
+      - guacnet
+
+networks:
+  guacnet:
+    name: kg-guacnet

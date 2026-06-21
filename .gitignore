@@ -1,0 +1,74 @@
+# ── Secrets & credentials (NEVER push) ──────────────────────────────────────
+system/generated-secrets/
+tools/slack-agent-team/.env
+tools/slack-agent-team/.env.*
+!tools/slack-agent-team/.env.example
+
+# ── Large binary / data dirs ─────────────────────────────────────────────────
+tools/pii-redactor/scale-tests/
+tools/pii-redactor/papers/
+tools/pii-redactor/docs/
+
+# ── Runtime data & databases ─────────────────────────────────────────────────
+tools/slack-agent-team/data/agent_team.db
+tools/slack-agent-team/data/smoke-agent-team.db
+tools/slack-agent-team/data/smoke-agent-team-v2.db
+tools/slack-agent-team/data/run-logs/
+tools/slack-agent-team/data/test-runs/
+tools/slack-agent-team/data/smoke-docs/
+tools/slack-agent-team/data/smoke-docs-v2/
+*.db
+*.db-shm
+*.db-wal
+
+# ── Audit / log files ────────────────────────────────────────────────────────
+tools/pii-redactor/audit.jsonl
+logs/
+*.log
+*.jsonl
+
+# ── Build / package artifacts ────────────────────────────────────────────────
+tools/pii-redactor/pii_redactor_au.egg-info/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+node_modules/
+
+# ── Empty installer dirs ─────────────────────────────────────────────────────
+tools/TightVNC/
+tools/TightVNCExtract2/
+tools/TightVNCExtract3/
+
+# ── SSH keys anywhere in the tree ────────────────────────────────────────────
+**/github_ssh_key
+**/id_rsa
+**/id_ed25519
+!**/*.pub
+
+# ── pii-redactor planning doc with embedded token ────────────────────────────
+tools/pii-redactor/.planning/GITHUB-MANUAL.md
+
+# ── Temp files ───────────────────────────────────────────────────────────────
+tmp-*.txt
+*.tmp
+
+# ── OS / editor noise ────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+
+# ── Remote desktop runtime data (TLS keys, certs, Caddy state) ───────────────
+system/remote-desktop/caddy-data/
+system/remote-desktop/caddy-config/
+system/remote-desktop/secrets/
+
+# ── Slack app rendered manifests (contain live infra URLs) ───────────────────
+**/slack-app-manifest.rendered.yaml
+
+# ── Codex home test (scratch dir) ────────────────────────────────────────────
+.codex-home-test/

@@ -1,0 +1,62 @@
+# Config Inventory
+
+**Project:** KnowledgeGraph
+**Tool:** `tools/slack-agent-team`
+
+This file intentionally lists key names only, never secret values.
+
+## Runtime
+
+- `APP_ENV`
+- `APP_NAME`
+- `APP_HOST`
+- `APP_PORT`
+- `PUBLIC_BASE_URL`
+- `DATABASE_PATH`
+- `DOCS_ROOT`
+- `ALLOW_INSECURE_LOCAL`
+
+## Slack
+
+- `SLACK_SIGNING_SECRET`
+- `SLACK_BOT_TOKEN`
+- `SLACK_DEFAULT_CHANNEL`
+- `SLACK_APPROVAL_CHANNEL`
+
+## Notion
+
+- `NOTION_TOKEN`
+- `NOTION_DATABASE_ID`
+- `NOTION_TITLE_PROPERTY`
+- `NOTION_STATUS_PROPERTY`
+- `NOTION_STATUS_PROPERTY_TYPE`
+- `NOTION_STATUS_TRIAGE`
+- `NOTION_STATUS_TODO`
+- `NOTION_STATUS_DOING`
+- `NOTION_STATUS_DONE`
+
+## GitHub
+
+- `GITHUB_TOKEN`
+- `GITHUB_REPO`
+- `GITHUB_ISSUES_ENABLED`
+- `GITHUB_ISSUE_BRIDGE_ENABLED`
+- `GITHUB_SSH_REPO`
+- `GITHUB_SSH_KEY_PATH`
+- `GITHUB_ISSUE_BRIDGE_PATH`
+- `GITHUB_DEFAULT_BASE_BRANCH`
+
+## OpenAI
+
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+
+## PropertyPeek
+
+- `PP_PROJECT_ROOT`
+- `PP_BACKLOG_PATH`
+- `PP_BOARD_PATH`
+- `PP_AGENT_ROSTER_PATH`
+
+---
+*Created during Phase 3 execution.*

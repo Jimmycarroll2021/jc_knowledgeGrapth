@@ -1,0 +1,22 @@
+services:
+  slack-agent-team:
+    build:
+      context: .
+    container_name: slack-agent-team
+    env_file:
+      - .env
+    environment:
+      APP_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8088:8088"
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+      - ../../system/generated-secrets/github-ssh:/run/secrets/github-ssh:ro
+      - C:/Users/j_car/Pi-Sync/clawd/projects/propertypeek2.0:/propertypeek2.0:ro
+    networks:
+      - kg-guacnet
+
+networks:
+  kg-guacnet:
+    external: true

@@ -1,0 +1,7 @@
+.env
+data/*.db
+data/test-runs/
+__pycache__/
+src/slack_agent_team/__pycache__/
+tests/__pycache__/
+slack-app-manifest.rendered.yaml

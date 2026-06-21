@@ -1,0 +1,14 @@
+docs(references): vendor LM_Memorization + reconcile papers/ with docs/references/
+
+Adds the canonical Carlini 2021 reference implementation as a read-only
+vendored snapshot (github.com/ftramer/LM_Memorization @ baafa173, MIT
+license retained, Florian Tramer attribution). Augments REFERENCES.md
+with the assets-layout + reference-implementations sections so procurement
+teams can trace every citation to either a paper PDF, a LaTeX source
+archive, or a vendored reference impl.
+
+Round 1 of Phase 7 Wave 0 pulled arxiv PDFs without acknowledging the
+existing papers/ folder (LaTeX sources + USENIX final) or the canonical
+reference impl. Round 2 closes that gap.
+
+Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>

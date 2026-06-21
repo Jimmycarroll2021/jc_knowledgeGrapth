@@ -1,0 +1,548 @@
+"""Hybrid OpenAI + AU validator pipeline.
+
+Drop-in replacement for the `PIIDetector` that runs:
+
+    text → openai/privacy-filter (GPU)
+         → [optional llama3.1:8b narrative pass — gated]
+         → AU resolver (account_number/secret → TFN/ABN/MRN/etc + checksum)
+         → regex supplement (username, AU phone/address, missed structured)
+         → merge spans (same merge logic as the stock detector)
+         → return PIISpan list
+
+Phase 2.y adds a confidence gate so the llama narrative pass only runs
+when it's likely to add coverage. The cheap openai head runs on every
+document (~110 ms on RTX); the 2.5-4 s/doc llama call is reserved for
+narrative-heavy or low-confidence documents. Gate modes:
+
+- ``confidence`` (default): invoke llama when the document looks
+  narrative-heavy (>= MIN_TOKENS tokens) OR any openai span score is
+  below MIN_SCORE OR the text contains clinical/legal narrative cues
+  (titles, "the patient", "diagnosed with", etc.).
+- ``always``: invoke llama on every document (v0.3.0 behaviour).
+- ``never``: skip llama unconditionally (v0.2.0 behaviour).
+
+The result plugs into the existing Pipeline class so the
+audit + redactor layers stay identical.
+"""
+from __future__ import annotations
+
+import logging
+import os
+import re
+
+from ..audit import AuditLog
+from ..config import Config
+from ..detector import PIIDetector
+from ..models import PIISpan
+from ..pipeline import Pipeline
+from ..redactor import Redactor
+from .au_org_loc import supplement_org_loc
+from .au_resolver import resolve_account_numbers
+from .llama_pass import LlamaNERPass
+from .openai_backend import OpenAIPrivacyFilter
+from .regex_supplement import supplement_with_regex
+from .vllm_pass import VLLMNERPass, select_llama_backend
+
+
+def _select_openai_backend(
+    backend: str | None = None,
+    adapter_path: str | None = None,
+) -> OpenAIPrivacyFilter:
+    """Pick OpenAI/Privacy-Filter backend variant based on ``PIIR_BACKEND``.
+
+    Returns:
+      - ``FinetunedOpenAIBackend(adapter_path=...)`` if backend == ``transformers_au_finetuned``
+      - ``OpenAIPrivacyFilter()`` otherwise (the base / "transformers_au" path)
+
+    The finetuned path soft-falls back to the base if the adapter dir is
+    missing — preserves liveness so a misconfigured deployment still works.
+    """
+    requested = (backend or os.environ.get("PIIR_BACKEND", "")).lower()
+    if requested == "transformers_au_finetuned":
+        from .finetuned_backend import FinetunedOpenAIBackend  # noqa: PLC0415
+
+        try:
+            return FinetunedOpenAIBackend(adapter_path=adapter_path)
+        except FileNotFoundError as exc:
+            logger.warning(
+                "LoRA adapter unavailable (%s); falling back to base "
+                "openai/privacy-filter",
+                exc,
+            )
+            return OpenAIPrivacyFilter()
+    return OpenAIPrivacyFilter()
+
+logger = logging.getLogger(__name__)
+
+
+# Phase 2.y gate defaults. Tuned against Gretel-100 + Medical-50 — the
+# narrative cue list matches the clinical/legal language that the openai
+# head systematically under-extracts on.
+GATE_MODE_CONFIDENCE = "confidence"
+GATE_MODE_ALWAYS = "always"
+GATE_MODE_NEVER = "never"
+VALID_GATE_MODES = frozenset({GATE_MODE_CONFIDENCE, GATE_MODE_ALWAYS, GATE_MODE_NEVER})
+
+DEFAULT_GATE_MODE = GATE_MODE_CONFIDENCE
+# Tuned for: zero Gretel leak regression + Medical 100% + max llama-skip rate.
+# Score threshold 0.7 (not 0.85) — only spans the openai head is *genuinely*
+# hedging on flip the gate. 0.85 turned out to fire on almost every doc.
+DEFAULT_GATE_MIN_SCORE = 0.70
+# Token floor 200 (not 50) — short structured form docs (the bulk of
+# Gretel-100) get the v0.2.0 fast path; only longer narrative docs invoke
+# the llama pass.
+DEFAULT_GATE_MIN_TOKENS = 200
+
+# Narrative cues — substrings (case-insensitive). Deliberately CLINICAL-
+# and LEGAL-ONLY: words / phrases that almost never appear in structured
+# financial / form data but always appear in casework narrative. Generic
+# verbs like "born on", "located at", titles like "Mr.", "Ms.", "Dr."
+# were tested and over-fired — they appear in every Gretel-100 fixture
+# doc and would defeat the gate entirely.
+_NARRATIVE_CUE_PATTERN = re.compile(
+    r"\b("
+    r"the patient|the client(?!'s account)|the resident|"
+    r"patient\s+[A-Z][a-z]+|the deceased|the defendant|the plaintiff|"
+    r"diagnosed with|presenting with|presented with|"
+    r"admitted (to|with|for|after)|discharged from|"
+    r"clinician|physician|psychiatrist|outpatient|inpatient|"
+    r"medical history|chief complaint|assessment and plan|"
+    r"a/prof\.?\s+[A-Z][a-z]+|prof\.?\s+[A-Z][a-z]+|"
+    r"dr\.?\s+[A-Z][a-z]+|"
+    r"\bmrn[-:]\s*[A-Z0-9]"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _env_truthy(name: str, default: bool = True) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.lower() in {"1", "true", "yes", "on"}
+
+
+def _env_str(name: str, default: str) -> str:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() or default
+
+
+def _env_float(name: str, default: float) -> float:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _env_int(name: str, default: int) -> int:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _token_count(text: str) -> int:
+    """Cheap whitespace-token count. Fast on a 1k-char doc (~10 us)."""
+    if not text:
+        return 0
+    return len(text.split())
+
+
+def _has_narrative_cue(text: str) -> bool:
+    """True if the document contains any clinical/legal narrative cue."""
+    if not text:
+        return False
+    return bool(_NARRATIVE_CUE_PATTERN.search(text))
+
+
+def should_invoke_llama(
+    text: str,
+    openai_scores: list[float],
+    *,
+    mode: str = DEFAULT_GATE_MODE,
+    min_score: float = DEFAULT_GATE_MIN_SCORE,
+    min_tokens: int = DEFAULT_GATE_MIN_TOKENS,
+) -> tuple[bool, str]:
+    """Phase 2.y gate predicate. Returns (invoke?, reason).
+
+    The reason string is suitable for logging at DEBUG. Pure function —
+    no IO, no env reads — so it's straightforward to unit-test.
+
+    Decision tree (confidence mode):
+
+    1. If openai had any below-MIN_SCORE span → invoke (calibrated head
+       is hedging, llama may recover the right span).
+    2. If text contains a narrative cue → invoke.
+    3. If token count >= MIN_TOKENS → invoke (long-form doc, likely has
+       narrative PII the openai head missed).
+    4. Otherwise skip — structured/short doc, openai + regex + resolver
+       have it covered.
+    """
+    if mode == GATE_MODE_ALWAYS:
+        return True, "mode=always"
+    if mode == GATE_MODE_NEVER:
+        return False, "mode=never"
+    # confidence mode
+    # 1. Narrative cues are the strongest signal — clinical/legal text
+    #    where the calibrated head consistently under-recalls names + DOBs.
+    if _has_narrative_cue(text):
+        return True, "narrative_cue"
+    # 2. Long documents — narrative PII tends to live in longer text.
+    n_tokens = _token_count(text)
+    if n_tokens >= min_tokens:
+        return True, f"tokens={n_tokens}>={min_tokens}"
+    # 3. Multi-span low confidence — at least two spans below the floor
+    #    suggests systematic hedging (one is noise, two is signal).
+    if openai_scores:
+        below = [s for s in openai_scores if s < min_score]
+        if len(below) >= 2:
+            return True, (
+                f"openai_low_conf={len(below)}<{min_score:.2f}"
+            )
+    return False, f"skip(tokens={n_tokens},spans={len(openai_scores)})"
+
+
+class HybridDetector:
+    """End-to-end PII detector using OpenAI Privacy Filter + AU validators.
+
+    Phase 2.x: optional parallel llama3.1:8b narrative NER pass. Both NERs
+    run on the GPU; the union of their spans flows through the AU
+    resolver so any narrative PII (names, addresses, DOBs) the calibrated
+    OpenAI head missed is recovered from llama's prompt-driven extraction.
+    """
+
+    def __init__(
+        self,
+        openai_backend: OpenAIPrivacyFilter | None = None,
+        use_regex_supplement: bool = True,
+        llama_pass: LlamaNERPass | VLLMNERPass | None = None,
+        use_llama_pass: bool | None = None,
+        gate_mode: str | None = None,
+        gate_min_score: float | None = None,
+        gate_min_tokens: int | None = None,
+        llama_backend: str | None = None,
+        backend: str | None = None,
+        lora_adapter_path: str | None = None,
+    ):
+        # v0.4.0: pick FinetunedOpenAIBackend when backend=transformers_au_finetuned
+        self.openai = openai_backend or _select_openai_backend(
+            backend=backend, adapter_path=lora_adapter_path
+        )
+        self.use_regex_supplement = use_regex_supplement
+        if use_llama_pass is None:
+            use_llama_pass = _env_truthy("PIIR_LLAMA_ENABLED", True)
+        self.use_llama_pass = use_llama_pass
+        # v0.4.0: short-circuit when llama_backend == "disabled" AND no
+        # explicit llama_pass was injected. Skips the health check and any
+        # HTTP traffic — important because the default config no longer
+        # ships with a llama endpoint reachable. Explicit injection (e.g.
+        # for tests or custom deployments) takes precedence.
+        effective_llama_backend = (
+            llama_backend or os.environ.get("PIIR_LLAMA_BACKEND", "disabled")
+        )
+        if (
+            llama_pass is None
+            and effective_llama_backend == "disabled"
+        ):
+            self.use_llama_pass = False
+            self.llama = None
+            self.llama_backend_name = "disabled"
+            self._configure_gate(gate_mode, gate_min_score, gate_min_tokens)
+            self._gate_invocations = 0
+            self._gate_skips = 0
+            return
+        # Phase 2.z: select the llama narrative backend (vLLM / Ollama).
+        # Explicit injection still wins so tests can pass in fakes; otherwise
+        # respect PIIR_LLAMA_BACKEND (default: auto-detect vLLM, fall back).
+        if self.use_llama_pass:
+            if llama_pass is not None:
+                self.llama = llama_pass
+                # Best-effort identification of an injected pass for /info.
+                self.llama_backend_name = (
+                    "vllm"
+                    if isinstance(llama_pass, VLLMNERPass)
+                    else "ollama"
+                    if isinstance(llama_pass, LlamaNERPass)
+                    else "custom"
+                )
+            else:
+                self.llama_backend_name, self.llama = select_llama_backend(
+                    llama_backend
+                )
+                if self.llama is None:
+                    self.use_llama_pass = False
+        else:
+            self.llama = None
+            self.llama_backend_name = "disabled"
+        # Phase 2.y gate config (factored so v0.4.0 disabled-short-circuit reuses it)
+        self._configure_gate(gate_mode, gate_min_score, gate_min_tokens)
+        # Lightweight runtime stats for observability — incremented per
+        # .detect() call. Surfaced via .gate_stats() and (in the FastAPI
+        # layer) the /health response.
+        self._gate_invocations = 0
+        self._gate_skips = 0
+
+    def _configure_gate(
+        self,
+        gate_mode: str | None,
+        gate_min_score: float | None,
+        gate_min_tokens: int | None,
+    ) -> None:
+        if gate_mode is None:
+            gate_mode = _env_str("PIIR_LLAMA_GATE", DEFAULT_GATE_MODE)
+        if gate_mode not in VALID_GATE_MODES:
+            logger.warning(
+                "Unknown PIIR_LLAMA_GATE=%r, falling back to %r",
+                gate_mode,
+                DEFAULT_GATE_MODE,
+            )
+            gate_mode = DEFAULT_GATE_MODE
+        self.gate_mode = gate_mode
+        self.gate_min_score = (
+            gate_min_score
+            if gate_min_score is not None
+            else _env_float("PIIR_LLAMA_GATE_MIN_SCORE", DEFAULT_GATE_MIN_SCORE)
+        )
+        self.gate_min_tokens = (
+            gate_min_tokens
+            if gate_min_tokens is not None
+            else _env_int("PIIR_LLAMA_GATE_MIN_TOKENS", DEFAULT_GATE_MIN_TOKENS)
+        )
+
+    # The interface PIIDetector exposes is .detect(text) -> list[PIISpan].
+    # We mirror that exactly so HybridDetector slots into Pipeline unchanged.
+
+    def detect(self, text: str) -> list[PIISpan]:
+        if not text:
+            return []
+
+        # 1a. Calibrated NER pass (GPU, openai/privacy-filter). Use the
+        # score-bearing variant so the gate can inspect per-span confidence.
+        # Fall back to plain predict() (score=1.0) for backends that don't
+        # implement the scored API — keeps test doubles + custom backends
+        # working unchanged.
+        scored_fn = getattr(self.openai, "predict_with_scores", None)
+        if callable(scored_fn):
+            scored = scored_fn(text)
+            raw_spans: list[tuple[str, int, int, str]] = [
+                (c, s, e, v) for (c, s, e, v, _sc) in scored
+            ]
+            openai_scores = [sc for (_c, _s, _e, _v, sc) in scored]
+        else:
+            raw_spans = list(self.openai.predict(text))
+            openai_scores = [1.0] * len(raw_spans)
+
+        # 1b. Narrative NER pass (GPU, llama3.1:8b via Ollama). Gated —
+        # only invoked when the gate predicate says so. Soft-fails to
+        # empty list when Ollama is unreachable.
+        if self.llama is not None:
+            invoke, reason = should_invoke_llama(
+                text,
+                openai_scores,
+                mode=self.gate_mode,
+                min_score=self.gate_min_score,
+                min_tokens=self.gate_min_tokens,
+            )
+            if invoke:
+                self._gate_invocations += 1
+                logger.debug("llama gate: invoke (%s)", reason)
+                try:
+                    raw_spans.extend(self.llama.predict(text))
+                except Exception as exc:  # noqa: BLE001
+                    logger.warning("llama narrative pass failed: %s", exc)
+            else:
+                self._gate_skips += 1
+                logger.debug("llama gate: skip (%s)", reason)
+
+        # 2. Resolve OpenAI's account_number / secret into precise AU
+        # sub-categories using checksum validators where applicable.
+        spans = resolve_account_numbers(raw_spans, text)
+
+        # 3. Supplement with the AU regex layer for username + AU patterns.
+        # The supplement function knows when to override OpenAI's category
+        # (currently: username override of name) — it emits a regex span
+        # that competes against the OpenAI span in the merge step below.
+        if self.use_regex_supplement:
+            spans.extend(supplement_with_regex(text, spans))
+
+        # 3b. v0.4.1 — supplement with AU organisation + location
+        # recognisers. Phase 5 closes the org (3-29%) and location (<60%)
+        # recall gaps on the sector bench without retraining.
+        if self.use_regex_supplement:
+            spans.extend(supplement_org_loc(text, spans))
+
+        # 4. Merge / dedupe overlapping spans. Among equally-sized overlaps,
+        # spans with a passing validator and AU-specific categories win.
+        return self._merge_with_au_priority(spans)
+
+    @staticmethod
+    def _merge_with_au_priority(spans: list[PIISpan]) -> list[PIISpan]:
+        """Variant of PIIDetector._merge that prefers AU-specific categories
+        on ties, so e.g. a regex USERNAME hit beats an OpenAI NAME hit at
+        the same span.
+        """
+        from ..models import PIICategory
+
+        # Score: higher = more specific
+        SPECIFICITY: dict[PIICategory, int] = {
+            PIICategory.USERNAME: 100,
+            PIICategory.TFN: 100,
+            PIICategory.ABN: 100,
+            PIICategory.ACN: 100,
+            PIICategory.MEDICARE: 100,
+            PIICategory.HEALTHCARE_IDENTIFIER: 100,
+            PIICategory.MEDICAL_RECORD_NUMBER: 100,
+            PIICategory.PASSPORT: 90,
+            PIICategory.DRIVER_LICENCE: 90,
+            PIICategory.CRN: 90,
+            PIICategory.BSB_ACCOUNT: 80,
+            PIICategory.ADDRESS: 60,
+            PIICategory.ORGANISATION: 55,  # v0.4.1
+            PIICategory.LOCATION: 55,      # v0.4.1
+            PIICategory.NAME: 50,
+            PIICategory.GENERIC_ID: 10,
+        }
+        if not spans:
+            return []
+        seen: set[tuple[int, int, str]] = set()
+        unique: list[PIISpan] = []
+        for s in spans:
+            key = (s.start, s.end, s.category.value)
+            if key in seen:
+                continue
+            seen.add(key)
+            unique.append(s)
+        unique.sort(key=lambda s: (s.start, -(s.end - s.start)))
+
+        merged: list[PIISpan] = []
+        for span in unique:
+            if not merged:
+                merged.append(span)
+                continue
+            last = merged[-1]
+            if span.overlaps(last):
+                same_range = (span.start == last.start and span.end == last.end)
+                if same_range:
+                    # Pick the more specific category
+                    if SPECIFICITY.get(span.category, 0) > SPECIFICITY.get(
+                        last.category, 0
+                    ):
+                        merged[-1] = span
+                    continue
+                # Different sized overlap: keep the original "prefer longer"
+                if len(span) > len(last):
+                    merged[-1] = span
+                elif len(span) == len(last) and (
+                    span.validator_passed and not last.validator_passed
+                ):
+                    merged[-1] = span
+            else:
+                merged.append(span)
+        return merged
+
+    @property
+    def name(self) -> str:
+        if self.llama is not None:
+            return (
+                f"hybrid({self.openai.name}+{self.llama.name}"
+                f",gate={self.gate_mode})"
+            )
+        return f"hybrid({self.openai.name})"
+
+    def gate_stats(self) -> dict:
+        """Return cumulative gate invocation stats for /health + bench logs."""
+        total = self._gate_invocations + self._gate_skips
+        stats: dict = {
+            "mode": self.gate_mode,
+            "min_score": self.gate_min_score,
+            "min_tokens": self.gate_min_tokens,
+            "llama_invocations": self._gate_invocations,
+            "llama_skips": self._gate_skips,
+            "llama_invoke_rate": (
+                self._gate_invocations / total if total > 0 else 0.0
+            ),
+            "documents_processed": total,
+        }
+        backend = getattr(self, "llama_backend_name", None)
+        if backend:
+            stats["llama_backend"] = backend
+            llama_obj = self.llama
+            if isinstance(llama_obj, VLLMNERPass):
+                stats["vllm_model"] = llama_obj.model
+                stats["vllm_quant"] = llama_obj.quant
+                stats["vllm_base_url"] = llama_obj.base_url
+            elif isinstance(llama_obj, LlamaNERPass):
+                stats["ollama_model"] = llama_obj.model
+                stats["ollama_base_url"] = llama_obj.base_url
+        return stats
+
+    def warmup(self) -> None:
+        self.openai.warmup()
+        if self.llama is not None:
+            try:
+                self.llama.warmup()
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("llama narrative pass warmup failed: %s", exc)
+
+
+def build_hybrid_pipeline(
+    config: Config | None = None,
+    openai_backend: OpenAIPrivacyFilter | None = None,
+    use_regex_supplement: bool = True,
+    warmup: bool = True,
+    llama_pass: LlamaNERPass | VLLMNERPass | None = None,
+    use_llama_pass: bool | None = None,
+    gate_mode: str | None = None,
+    gate_min_score: float | None = None,
+    gate_min_tokens: int | None = None,
+    llama_backend: str | None = None,
+) -> Pipeline:
+    """Construct a Pipeline that uses the hybrid detector.
+
+    The resulting Pipeline has the same interface as the LLM-backed one and
+    is drop-in-compatible with the FastAPI service.
+    """
+    cfg = config or Config.from_env()
+    # v0.4.0: backend selection routed through the detector so the finetuned
+    # path is picked up automatically when PIIR_BACKEND=transformers_au_finetuned.
+    backend = openai_backend or _select_openai_backend(
+        backend=cfg.backend, adapter_path=cfg.lora_adapter_path
+    )
+    detector = HybridDetector(
+        openai_backend=backend,
+        use_regex_supplement=use_regex_supplement,
+        llama_pass=llama_pass,
+        use_llama_pass=use_llama_pass,
+        gate_mode=gate_mode,
+        gate_min_score=gate_min_score,
+        gate_min_tokens=gate_min_tokens,
+        llama_backend=llama_backend,
+        backend=cfg.backend,
+        lora_adapter_path=cfg.lora_adapter_path,
+    )
+    if warmup:
+        try:
+            detector.warmup()
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("Hybrid detector warmup failed (continuing cold): %s", exc)
+
+    redactor = Redactor(style=cfg.placeholder_style)
+    audit = AuditLog(
+        path=cfg.audit_log_path,
+        encryption_key=cfg.audit_encryption_key,
+        enabled=cfg.audit_enabled,
+    )
+    return Pipeline(
+        detector=detector,  # type: ignore[arg-type]
+        redactor=redactor,
+        audit=audit,
+        model_name=detector.name,
+    )

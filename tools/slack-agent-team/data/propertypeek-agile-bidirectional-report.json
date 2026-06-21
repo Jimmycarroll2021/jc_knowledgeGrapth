@@ -1,0 +1,523 @@
+{
+  "agile_root": "C:\\Users\\j_car\\Pi-Sync\\clawd\\projects\\propertypeek2.0\\Master Plan\\Agile",
+  "baseline": false,
+  "counts": {
+    "skipped_non_text": 1,
+    "unchanged": 50
+  },
+  "manifest_path": "C:\\Users\\j_car\\KnowledgeGraph\\tools\\slack-agent-team\\data\\propertypeek-agile-notion-manifest.json",
+  "mode": "dry_run",
+  "report_path": "C:\\Users\\j_car\\KnowledgeGraph\\tools\\slack-agent-team\\data\\propertypeek-agile-bidirectional-report.json",
+  "results": [
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-00-Change-Log-CHANGELOG-md-34e7cb44017681abbedfcb64d4bf8282",
+      "relative_path": "00 Change Log/CHANGELOG.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-00-MILESTONES-md-34e7cb44017681df81f9d1e14e0113fe",
+      "relative_path": "01 Vision/00-MILESTONES.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-01-BASELINE-LOCKDOWN-md-34e7cb4401768172ae69fef318fd0c4d",
+      "relative_path": "01 Vision/01-BASELINE-LOCKDOWN.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-02-CURRENT-STATE-EVIDENCE-md-34e7cb44017681baaa9af79759f8c6a3",
+      "relative_path": "01 Vision/02-CURRENT-STATE-EVIDENCE.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-03-ACCEPTANCE-CRITERIA-md-34e7cb4401768176b192c1f9a2f4ad4d",
+      "relative_path": "01 Vision/03-ACCEPTANCE-CRITERIA.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-04-DEFERRED-WORK-md-34e7cb44017681aa9e49f2959810c913",
+      "relative_path": "01 Vision/04-DEFERRED-WORK.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-05-PREPLAN-RECONCILIATION-md-34e7cb4401768198818de40231ea60a8",
+      "relative_path": "01 Vision/05-PREPLAN-RECONCILIATION.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-01-Vision-Vision-md-34e7cb4401768181add0cc7fbc26a1c9",
+      "relative_path": "01 Vision/Vision.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-02-Backlog-BACKLOG-md-34e7cb44017681e3ba9cf084f27601f6",
+      "relative_path": "02 Backlog/BACKLOG.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-02-Backlog-backlog-yaml-34e7cb4401768155a0b8f3848f008bf4",
+      "relative_path": "02 Backlog/backlog.yaml",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-03-Board-Board-md-34e7cb4401768137b6dcf3082fdb3448",
+      "relative_path": "03 Board/Board.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-04-Impediments-Impediments-md-34e7cb440176816795ddde084c002960",
+      "relative_path": "04 Impediments/Impediments.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-001-to-014-md-34e7cb44017681688642e014eee8ac85",
+      "relative_path": "05 ADRs/ADR-001-to-014.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-015-provisional-phase-0-exit-md-34e7cb4401768158a5b5e85788f8cd27",
+      "relative_path": "05 ADRs/ADR-015-provisional-phase-0-exit.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-016-same-day-m0-exit-md-34e7cb440176818594edfb722e2b6182",
+      "relative_path": "05 ADRs/ADR-016-same-day-m0-exit.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-017-CORRECTION-postcode-geography-error-md-34e7cb4401768176838ada9171ce32a9",
+      "relative_path": "05 ADRs/ADR-017-CORRECTION-postcode-geography-error.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-017-m0-ship-reversed-on-audit-md-34e7cb44017681b1b743f333810f8456",
+      "relative_path": "05 ADRs/ADR-017-m0-ship-reversed-on-audit.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-018-vault-scope-decision-md-34e7cb4401768151a5b5cba2f1decaa5",
+      "relative_path": "05 ADRs/ADR-018-vault-scope-decision.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-019-g16-threshold-amendment-md-34e7cb44017681c5aa2ef20edb381608",
+      "relative_path": "05 ADRs/ADR-019-g16-threshold-amendment.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-020-local-4090-compute-md-34e7cb44017681f8b684c9ee4243bcf8",
+      "relative_path": "05 ADRs/ADR-020-local-4090-compute.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-021-m0-ship-retraction-path-a-md-34e7cb44017681f9abe9e1af0ca51051",
+      "relative_path": "05 ADRs/ADR-021-m0-ship-retraction-path-a.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-022-m0-closing-sprint-amendments-md-34e7cb4401768105b3cfd0d17f52d3af",
+      "relative_path": "05 ADRs/ADR-022-m0-closing-sprint-amendments.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-023-m0-streak-waiver-jimmy-authority-md-34e7cb440176812e9b77d0507a1c3984",
+      "relative_path": "05 ADRs/ADR-023-m0-streak-waiver-jimmy-authority.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-024-c2-sla-amendment-year-built-amendment-md-34e7cb44017681d685d0f6363cb01cc6",
+      "relative_path": "05 ADRs/ADR-024-c2-sla-amendment-year-built-amendment.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-025-year-built-m3-deferral-md-34e7cb44017681f69a95dd5b64ccc7ae",
+      "relative_path": "05 ADRs/ADR-025-year-built-m3-deferral.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-026-parking-c1-threshold-amendment-md-34e7cb440176812fb67ec43b463b822b",
+      "relative_path": "05 ADRs/ADR-026-parking-c1-threshold-amendment.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-05-ADRs-ADR-INDEX-md-34e7cb44017681bf9569db7231d4ceac",
+      "relative_path": "05 ADRs/ADR-INDEX.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Reports-phase_0_v4_exit_audit_20260425-md-34e7cb440176815f90c7d9ea95543a82",
+      "relative_path": "06 Reports/phase_0_v4_exit_audit_20260425.md",
+      "text_sync": true
+    },
+    {
+      "action": "skipped_non_text",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-Changelog-xlsx-34e7cb44017681f0bfb6e280dadcaaa0",
+      "relative_path": "06 Velocity/Changelog/Changelog.xlsx",
+      "text_sync": false
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_awp003-py-34e7cb44017681c4a3bed452a2ba4473",
+      "relative_path": "06 Velocity/Changelog/append_awp003.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_data_auditor_stream4_m0-py-34e7cb440176817c98e4d1b5e52e4a95",
+      "relative_path": "06 Velocity/Changelog/append_data_auditor_stream4_m0.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_data_engineer_m0_stream1-py-34e7cb44017681c8b35cf26640d2d743",
+      "relative_path": "06 Velocity/Changelog/append_data_engineer_m0_stream1.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_f23_signoff-py-34e7cb44017681799751dc3b3dc1b307",
+      "relative_path": "06 Velocity/Changelog/append_f23_signoff.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-append_w2_changelog-py-34e7cb44017681ee9849cb949deeae97",
+      "relative_path": "06 Velocity/Changelog/append_w2_changelog.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-output-txt-34e7cb44017681fa8a5bcf98f3cf30b0",
+      "relative_path": "06 Velocity/Changelog/output.txt",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Changelog-write_changelog-py-34e7cb440176811c94e6ccbb955d8edb",
+      "relative_path": "06 Velocity/Changelog/write_changelog.py",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-06-Velocity-Velocity-md-34e7cb44017681279e42ca966987f4ce",
+      "relative_path": "06 Velocity/Velocity.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-07-Reviews-Reviews-md-34e7cb44017681b68f7ae57aac173871",
+      "relative_path": "07 Reviews/Reviews.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-001-AWP-001-DONE-md-34e7cb44017681fb99b3d5a878e336d4",
+      "relative_path": "08 AWPs/AWP-001/AWP-001-DONE.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-001-AWP-001-phase-0-baseline-with-nsw-isolation-md-34e7cb4401768163b431f574245a421b",
+      "relative_path": "08 AWPs/AWP-001/AWP-001-phase-0-baseline-with-nsw-isolation.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-002-AWP-002-DONE-md-34e7cb44017681fbb6aecc6a9befdd36",
+      "relative_path": "08 AWPs/AWP-002/AWP-002-DONE.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-002-AWP-002-phase-0-completion-and-exit-md-34e7cb44017681d395e6d8242edae5b4",
+      "relative_path": "08 AWPs/AWP-002/AWP-002-phase-0-completion-and-exit.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-DONE-md-34e7cb44017681eb9ea8f1d213f8010d",
+      "relative_path": "08 AWPs/AWP-003/AWP-003-DONE.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-SIGNOFF-AND-HANDOFF-md-34e7cb4401768123bd5ad8c18454a24c",
+      "relative_path": "08 AWPs/AWP-003/AWP-003-SIGNOFF-AND-HANDOFF.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-AWP-003-phase-1-ground-truth-and-baselines-md-34e7cb44017681dbbcf0c51961c7d4b2",
+      "relative_path": "08 AWPs/AWP-003/AWP-003-phase-1-ground-truth-and-baselines.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-003-baseline_report_v1_TEMPLATE-md-34e7cb440176817385dadeac45adf8df",
+      "relative_path": "08 AWPs/AWP-003/baseline_report_v1_TEMPLATE.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-004-AWP-004-phase-2-feature-engineering-and-single-model-md-34e7cb440176812bb3b9c5b3a0f5f906",
+      "relative_path": "08 AWPs/AWP-004/AWP-004-phase-2-feature-engineering-and-single-model.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-08-AWPs-AWP-CONVENTIONS-md-34e7cb4401768199b9b3fbaaf267af81",
+      "relative_path": "08 AWPs/AWP-CONVENTIONS.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-AGENT-ROSTER-md-34e7cb4401768101bcd0ee070df5a870",
+      "relative_path": "AGENT-ROSTER.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-BOT-PICKUP-md-34e7cb44017681329153ec662c9d3036",
+      "relative_path": "BOT-PICKUP.md",
+      "text_sync": true
+    },
+    {
+      "action": "unchanged",
+      "applied": false,
+      "error": null,
+      "has_file": true,
+      "has_notion_page": true,
+      "page_url": "https://www.notion.so/PP-Agile-README-md-34e7cb4401768115b85ad953a7d7863a",
+      "relative_path": "README.md",
+      "text_sync": true
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+    auto_https disable_redirects
+}
+
+https://localhost, https://127.0.0.1, https://desktop.aidesktop.online {
+    tls internal
+
+    handle /slack/* {
+        reverse_proxy slack-agent-team:8088
+    }
+
+    handle {
+        reverse_proxy guacamole:8080
+    }
+}

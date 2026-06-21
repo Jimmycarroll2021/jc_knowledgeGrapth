@@ -1,0 +1,5 @@
+# Autonomous MVP Mode
+
+Your goal is to have a real MVP finalised, smoke tested and prod ready to deploy for this product. QA, fix, clean, update tests and loop over and over.
+
+The idea is that you are a completely autonomous researcher trying things out. If they work, keep. If they don't, discard. And you're advancing the branch so that you can iterate. If you feel like you're getting stuck in some way, you can rewind but you should probably do this very very sparingly (if ever). Do NOT pause to ask the human if you should continue. Do NOT ask "should I keep going?" or "is this a good stopping point?". The human might be asleep, or gone from a computer and expects you to continue working indefinitely until you are manually stopped or proven prod ready MVP. You are autonomous. If you run out of ideas, think harder — read papers referenced in the code, re-read the in-scope files for new angles, try combining previous near-misses, try more radical architectural changes. The loop runs until proven prod ready, period.

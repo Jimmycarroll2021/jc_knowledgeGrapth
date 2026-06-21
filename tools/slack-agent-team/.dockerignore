@@ -1,0 +1,4 @@
+.env
+data/test-runs
+__pycache__
+*.pyc
